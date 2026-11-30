@@ -37,7 +37,10 @@
     .guide-hero .intro{max-width:850px;margin:20px 0 0;color:var(--muted);font-size:18px;line-height:1.8;word-break:keep-all}
     @media(max-width:900px){.guide-hero{padding-top:36px}.guide-hero h1{letter-spacing:-.7px}}
     @media(max-width:620px){.guide-hero{padding-block:28px}.guide-hero .intro{font-size:17px}}
-  </style>
+
+    .snippet-copy-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:12px}
+    .snippet-copy-actions .copy-status{color:var(--green);font-size:14px}
+</style>
 </head>
 <body>
 <a href="#main" class="skip">본문으로 건너뛰기</a>
@@ -93,7 +96,7 @@
               <li><strong>Bob 설정 → Rules를 엽니다.</strong></li>
               <li><strong>아래 원칙을 직접 입력하고 저장합니다.</strong></li>
             </ol>
-            <div class="example"><div class="example-head"><strong>Rule 초안</strong><span>저장 위치 · .bob/rules/rules.md</span></div><pre id="rule-example"># 프로젝트 규칙
+            <div class="example"><div class="example-head"><strong>Rule 초안</strong><div class="prompt-copy-actions"><span>저장 위치 · .bob/rules/rules.md</span><button class="prompt-copy-button" type="button" data-copy-prompt="rule-example" aria-label="Rule 초안 복사">Rule 복사</button><span class="copy-status" role="status"></span></div></div><pre id="rule-example"># 프로젝트 규칙
 - data/의 원본은 수정하거나 삭제하지 않습니다.
 - 수치와 판단은 제공된 자료에 근거합니다.
 - 설명과 결과물은 한국어로 작성합니다.
@@ -117,11 +120,11 @@
             <caption>기존 화면과 이번 실습의 입력 항목 대응</caption>
             <thead><tr><th scope="col">이번 실습 입력란</th><th scope="col">입력 내용</th></tr></thead>
             <tbody>
-              <tr><th scope="row">스킬 식별자<span class="small">기존: Skill Name</span></th><td><code>ops-analysis</code><span class="small">채팅에서 호출할 Skill 이름입니다.</span></td></tr>
+              <tr><th scope="row">스킬 식별자<span class="small">기존: Skill Name</span></th><td><code>ops-analysis</code></td></tr>
               <tr><th scope="row">설명<span class="small">기존: Description</span></th><td>배치 지연을 정상일과 비교하고 점검 근거와 우선 확인사항을 정리합니다.</td></tr>
               <tr><th scope="row">작업 지침<span class="small">기존: Skill Instructions</span></th><td><pre id="skill-example">1. 배치 이력, 운영 지표, DB 진단 자료를 확인합니다.
 2. 정상일과 비교해 지연 단계와 서비스 영향을 분석합니다.
-3. 판단의 근거와 우선 확인사항을 정리합니다.</pre><span class="small">업무 절차 세 단계를 이 입력란에 직접 작성합니다.</span></td></tr>
+3. 판단의 근거와 우선 확인사항을 정리합니다.</pre><div class="snippet-copy-actions"><button class="prompt-copy-button" type="button" data-copy-prompt="skill-example" aria-label="Skill 작업 지침 복사">지침 복사</button><span class="copy-status" role="status"></span></div></td></tr>
             </tbody>
           </table></div>
         </div>
@@ -227,7 +230,7 @@ API p95 시계열과 지연 단계 시작·종료 시각도 함께 work/analysis
         field.remove();
         button.focus({ preventScroll: true });
       }
-      status.textContent = copied ? '복사했습니다.' : '요청문을 직접 선택해 복사해 주세요.';
+      status.textContent = copied ? '복사했습니다.' : '내용을 직접 선택해 복사해 주세요.';
     });
   }
 
