@@ -45,8 +45,6 @@
   .band > .wrap > h3 { margin-bottom: 10px; font-size: 21px; }
   .band ol { margin: 8px 0 0; padding-left: 24px; }
   .band li + li { margin-top: 8px; }
-  .tile.mcp-intro { margin-top: 20px; padding: 16px 20px; background: var(--tint); border: 0; border-left: 3px solid var(--blue); }
-  .mcp-intro h3 { margin-bottom: 6px; font-size: 17px; }
 
   .section { padding-block: 42px; border-bottom: 1px solid var(--border); }
   .section-heading { margin-bottom: 20px; }
@@ -119,11 +117,9 @@
   pre { margin: 0; padding: 20px; background: #fafafa; white-space: pre-wrap; overflow-wrap: anywhere; }
   .sql-source pre { max-height: 24rem; padding: 20px; overflow: auto; background: #fafafa; white-space: pre; }
   .sql-source pre code { font-size: 14px; line-height: 1.85; overflow-wrap: normal; }
-  .section > .sql-cost { margin: 12px 0 0; font-size: 14px; line-height: 1.8; }
+  .sql-cost { margin: 12px 0 0; font-size: 14px; line-height: 1.8; }
 
   .query-map { margin: 24px 0 0; padding: 20px; border: 1px solid #d5e0ef; background: #f8faff; }
-  .query-map figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 16px; font-size: 16px; line-height: 1.6; }
-  .query-map figcaption span { color: var(--muted); font-size: 14px; }
   .table-map { display: grid; grid-template-columns: minmax(0, 1fr) minmax(155px, auto) minmax(0, 1fr); align-items: center; }
   .table-card, .flow-card { min-width: 0; align-self: stretch; padding: 14px 16px; background: var(--canvas); border: 1px solid var(--border); }
   .table-card { border-top: 3px solid var(--blue); }
@@ -226,10 +222,6 @@
     .mode-lightbox { display: none; }
   }
   .context-label { margin: 24px 0 10px; color: var(--muted); font-size: 18px; font-weight: 600; }
-  .practice-divider { margin-top: 34px; padding-top: 22px; border-top: 3px solid var(--blue); }
-  .practice-divider h3 { font-size: 23px; font-weight: 700; }
-  .practice-divider p { margin-top: 6px; color: var(--muted); font-size: 14px; }
-  .practice-divider + .split { margin-top: 16px; }
   .result-table .number { white-space: nowrap; }
   .mode-shots { gap: 28px; }
   .shot-heading { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 14px; border-bottom: 1px solid #c9ddff; background: var(--tint); }
@@ -249,6 +241,26 @@
   .session-badge { display: inline-flex; align-items: center; padding: 7px 14px; color: #fff; background: var(--blue); font-size: 18px; font-weight: 700; line-height: 1.5; }
   .session-badge--solo { background: #198038; }
   @media (max-width: 620px) { .session-badge { padding: 6px 12px; font-size: 17px; } }
+
+  .lab-context { margin-top: 24px; word-break: keep-all; overflow-wrap: break-word; }
+  .details-body { padding: 18px 20px; }
+  .db-access, .context-case > p { color: var(--muted); }
+  .context-case > p strong { color: var(--ink); }
+  .context-case .context-label { margin: 20px 0 10px; color: var(--ink); font-size: 21px; }
+  .context-case .query-map { margin-top: 20px; }
+  .procedure-title { margin: 30px 0 12px; font-size: 22px; font-weight: 700; line-height: 1.4; }
+  .journey { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); }
+  .journey li + li { border-left: 1px solid var(--border); }
+  .journey a { display: block; height: 100%; padding: 18px; color: var(--ink); text-decoration: none; }
+  .journey a:hover { background: var(--tint); }
+  .journey strong { display: block; font-size: 17px; }
+  .journey span { display: block; margin-top: 3px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 620px) {
+    .details-body { padding: 16px; }
+    .journey { grid-template-columns: minmax(0, 1fr); }
+    .journey li + li { border-left: 0; border-top: 1px solid var(--border); }
+    .journey a { padding: 14px 16px; }
+  }
 </style>
 </head>
 <body>
@@ -258,8 +270,8 @@
     <div class="header-actions">
       <nav aria-label="실습 단계">
         <a href="#setup">설정</a>
-        <a href="#challenge1">시연</a>
-        <a href="#challenge2">SQL 튜닝</a>
+        <a href="#challenge1">결제 조회</a>
+        <a href="#challenge2">야간 작업</a>
       </nav>
       <a class="home-link" href="./index.html" aria-label="실습 목록으로 돌아가기">홈으로</a>
     </div>
@@ -271,7 +283,109 @@
     <div class="wrap">
       <p class="eyebrow">공통 실습 02</p>
       <h1>Db2 SQL을 작성·개선하고,<br>조회 결과와 실행 시간 비교하기</h1>
-      <p class="intro">Bob의 역할과 도구는 Mode로, 업무 규칙은 <code>AGENTS.md</code>로 정리합니다. 결제 조회 SQL 시연과 야간 배치 SQL 튜닝을 진행하고, 원본과 개선안의 결과·실행 시간을 비교합니다.</p>
+      <p class="intro">Bob의 역할과 도구는 Mode로, 업무 규칙은 <code>AGENTS.md</code>로 정리합니다. 결제 조회와 야간 작업 SQL을 개선하고, 원본과 개선안의 결과·실행 시간을 비교합니다.</p>
+      <details class="lab-context"><summary>업무 상황과 제공 자료</summary><div class="details-body">
+<p class="db-access">Bob에게 SQL 실행을 요청하고 승인하면, Db2 조회 결과와 실행 시간을 채팅에서 확인할 수 있습니다.</p>
+<section class="context-case" aria-labelledby="challenge1-context-title">
+      <h3 class="context-label" id="challenge1-context-title">가맹점별 승인 결제 조회</h3>
+      <p>일일 결제 현황을 확인합니다. <strong>2026년 10월 15일, 서울의 활성 가맹점별로 승인 결제가 몇 건이고 합계는 얼마일까요?</strong></p>
+      <figure class="query-map" aria-label="가맹점과 결제 테ーブル 관계">
+        <div class="table-map">
+          <div class="table-card">
+            <h3><code>MERCHANT</code><span class="table-count">607곳</span></h3>
+            <p>가맹점 한 곳당 한 행 · 이름, 지역, 활성 여부</p>
+          </div>
+          <div class="table-link"><span>가맹점 ID로 연결</span><span class="key"><code>MERCHANT_ID</code></span></div>
+          <div class="table-card">
+            <h3><code>PAYMENT</code><span class="table-count">96,016건</span></h3>
+            <p>결제 한 건당 한 행 · 결제 시각, 상태, 금액</p>
+          </div>
+        </div>
+        <span class="map-arrow" aria-hidden="true">↓</span>
+        <div class="flow">
+          <div class="flow-card">
+            <h3>원본 SQL · 가맹점별 승인 결제 집계</h3>
+            <p>서울의 활성 가맹점을 고른 뒤, 10월 15일 승인 거래의 건수와 금액 합계를 구합니다.</p>
+          </div>
+          <span class="map-arrow" aria-hidden="true">→</span>
+          <div class="flow-card flow-result">
+            <h3>조회 결과 · 가맹점별 한 행</h3>
+            <p>가맹점 ID와 이름, 승인 건수, 합계가 나옵니다. 승인 결제가 없어도 건수와 합계를 0으로 표시합니다. 실습 데이터의 전체 결과는 272행입니다.</p>
+          </div>
+        </div>
+      </figure>
+      <details class="sample-data">
+        <summary>가맹점과 결제 데이터 예시</summary>
+        <div class="sample-grid">
+          <div class="sample-table" role="region" aria-label="가맹점 테이블 예시" tabindex="0">
+            <table>
+              <caption><code>MERCHANT</code> · 가맹점 3곳</caption>
+              <thead><tr><th scope="col">가맹점 번호</th><th scope="col">가맹점 이름</th><th scope="col">지역</th><th scope="col">활성 여부</th></tr></thead>
+              <tbody>
+                <tr><th scope="row" class="sample-key">601</th><td>Sample boundary merchant</td><td>SEOUL</td><td>Y</td></tr>
+                <tr><th scope="row" class="sample-key">602</th><td>Sample merchant with no payments</td><td>SEOUL</td><td>Y</td></tr>
+                <tr><th scope="row" class="sample-key">606</th><td>Sample same-amount merchant</td><td>SEOUL</td><td>Y</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="sample-table" role="region" aria-label="결제 테이블 예시" tabindex="0">
+            <table>
+              <caption><code>PAYMENT</code> · 결제 5건</caption>
+              <thead><tr><th scope="col">결제 번호</th><th scope="col">가맹점 번호</th><th scope="col">결제 시각 (2026년)</th><th scope="col">상태</th><th scope="col" class="number">금액</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">96001</th><td class="sample-key">601</td><td>10/14 <time datetime="2026-10-14T23:59:59.999999">23:59:59.999999</time></td><td>APPROVED</td><td class="number">900.00</td></tr>
+                <tr><th scope="row">96002</th><td class="sample-key">601</td><td>10/15 <time datetime="2026-10-15T00:00:00">00:00:00</time></td><td>APPROVED</td><td class="number">100.00</td></tr>
+                <tr><th scope="row">96003</th><td class="sample-key">601</td><td>10/15 <time datetime="2026-10-15T23:59:59.999999">23:59:59.999999</time></td><td>APPROVED</td><td class="number">200.00</td></tr>
+                <tr><th scope="row">96010</th><td class="sample-key">606</td><td>10/15 <time datetime="2026-10-15T09:00:00">09:00:00</time></td><td>APPROVED</td><td class="number">75.00</td></tr>
+                <tr><th scope="row">96011</th><td class="sample-key">606</td><td>10/15 <time datetime="2026-10-15T09:00:00">09:00:00</time></td><td>APPROVED</td><td class="number">75.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p>가맹점 번호로 두 표를 연결합니다. 예를 들어 <strong>601번</strong>의 결제 중 10월 15일 승인 거래 두 건만 집계하면 <strong>2건, 합계 300.00</strong>입니다.</p>
+      </details>
+      <details class="sql-source">
+        <summary>원본 SQL 보기 <code>queries/demo-baseline.sql</code></summary>
+        <pre tabindex="0" aria-label="가맹점 결제 원본 SQL"><code data-sql-source="queries/demo-baseline.sql">-- Daily approved payments per active Seoul merchant.
+-- The legacy report compares export-formatted merchant IDs and payment dates,
+-- then performs separate lookups for count and amount within the weekly extract.
+SELECT
+    M.MERCHANT_ID,
+    M.MERCHANT_NAME,
+    (
+        SELECT COUNT(*)
+        FROM BOB_SQL_LAB.PAYMENT P
+        WHERE TRIM(CHAR(P.MERCHANT_ID)) = TRIM(CHAR(M.MERCHANT_ID))
+          AND P.PAYMENT_STATUS = 'APPROVED'
+          AND P.PAYMENT_TS &gt;= TIMESTAMP('2026-10-12-00.00.00')
+          AND P.PAYMENT_TS &lt; TIMESTAMP('2026-10-19-00.00.00')
+          AND VARCHAR_FORMAT(P.PAYMENT_TS, 'YYYY-MM-DD') = '2026-10-15'
+    ) AS APPROVED_COUNT,
+    DECIMAL(COALESCE(
+        (
+            SELECT SUM(P.AMOUNT)
+            FROM BOB_SQL_LAB.PAYMENT P
+            WHERE TRIM(CHAR(P.MERCHANT_ID)) = TRIM(CHAR(M.MERCHANT_ID))
+              AND P.PAYMENT_STATUS = 'APPROVED'
+              AND P.PAYMENT_TS &gt;= TIMESTAMP('2026-10-12-00.00.00')
+          AND P.PAYMENT_TS &lt; TIMESTAMP('2026-10-19-00.00.00')
+          AND VARCHAR_FORMAT(P.PAYMENT_TS, 'YYYY-MM-DD') = '2026-10-15'
+        ), 0
+    ), 18, 2) AS APPROVED_TOTAL
+FROM BOB_SQL_LAB.MERCHANT M
+WHERE M.REGION = 'SEOUL' AND M.ACTIVE_YN = 'Y'
+ORDER BY M.MERCHANT_ID;
+</code></pre>
+      </details>
+      <p class="sql-cost"><strong>느릴 수 있는 이유</strong> · 가맹점마다 같은 결제 데이터를 건수와 합계용으로 따로 읽습니다. 가맹점 ID와 결제 시각을 문자열로 바꿔 비교하는 조건은 인덱스로 대상 행을 좁히기 어렵게 할 수 있습니다.</p>
+</section>
+</div></details>
+<h2 class="procedure-title" id="procedure-title">실습 절차</h2>
+<ol class="journey" aria-labelledby="procedure-title">
+<li><a href="#setup"><strong>1. Mode·규칙 설정</strong><span>진행자와 함께 · 0–6분</span></a></li>
+<li><a href="#challenge1"><strong>2. 결제 조회 튜닝</strong><span>진행자와 함께 · 6–11분</span></a></li>
+<li><a href="#challenge2"><strong>3. 야간 작업 조회 튜닝</strong><span>개인 실습 · 11–20분</span></a></li>
+</ol>
     </div>
   </div>
 
@@ -279,10 +393,6 @@
     <div class="wrap">
       <h3>실습 시작 전</h3>
       <p>프로젝트 목록에서 <strong>실습 2</strong>를 선택합니다.</p>
-      <div class="tile mcp-intro">
-        <h3>Bob에서 실제 Db2 조회하기</h3>
-        <p>Bob에게 조회 SQL 실행을 요청하고 승인하면, 미리 설정된 Db2 연결로 조회한 결과와 실행 시간을 채팅에서 확인할 수 있습니다.</p>
-      </div>
     </div>
   </div>
 
@@ -391,99 +501,6 @@
         <div class="session-meta"><p class="time">6–11분</p><strong class="session-badge session-badge--guided">진행자와 함께</strong></div>
         <h2 id="challenge1-heading">가맹점별 승인 결제 조회 튜닝</h2>
       </div>
-      <h3 class="context-label" id="challenge1-context-title">문제 상황과 자료</h3>
-      <p>일일 결제 현황을 확인합니다. <strong>2026년 10월 15일, 서울의 활성 가맹점별로 승인 결제가 몇 건이고 합계는 얼마일까요?</strong></p>
-      <figure class="query-map">
-        <figcaption><strong>가맹점별 결제 현황을 만드는 흐름</strong><span>Db2 <code>BOB_SQL_LAB</code> · 합성 데이터</span></figcaption>
-        <div class="table-map">
-          <div class="table-card">
-            <h3><code>MERCHANT</code><span class="table-count">607곳</span></h3>
-            <p>가맹점 한 곳당 한 행 · 이름, 지역, 활성 여부</p>
-          </div>
-          <div class="table-link"><span>가맹점 ID로 연결</span><span class="key"><code>MERCHANT_ID</code></span></div>
-          <div class="table-card">
-            <h3><code>PAYMENT</code><span class="table-count">96,016건</span></h3>
-            <p>결제 한 건당 한 행 · 결제 시각, 상태, 금액</p>
-          </div>
-        </div>
-        <span class="map-arrow" aria-hidden="true">↓</span>
-        <div class="flow">
-          <div class="flow-card">
-            <h3>원본 SQL · 가맹점별 승인 결제 집계</h3>
-            <p>서울의 활성 가맹점을 고른 뒤, 10월 15일 승인 거래의 건수와 금액 합계를 구합니다.</p>
-          </div>
-          <span class="map-arrow" aria-hidden="true">→</span>
-          <div class="flow-card flow-result">
-            <h3>조회 결과 · 가맹점별 한 행</h3>
-            <p>가맹점 ID와 이름, 승인 건수, 합계가 나옵니다. 승인 결제가 없어도 건수와 합계를 0으로 표시합니다. 실습 데이터의 전체 결과는 272행입니다.</p>
-          </div>
-        </div>
-      </figure>
-      <details class="sample-data">
-        <summary>가맹점과 결제 데이터 예시</summary>
-        <div class="sample-grid">
-          <div class="sample-table" role="region" aria-label="가맹점 테이블 예시" tabindex="0">
-            <table>
-              <caption><code>MERCHANT</code> · 가맹점 3곳</caption>
-              <thead><tr><th scope="col">가맹점 번호</th><th scope="col">가맹점 이름</th><th scope="col">지역</th><th scope="col">활성 여부</th></tr></thead>
-              <tbody>
-                <tr><th scope="row" class="sample-key">601</th><td>Sample boundary merchant</td><td>SEOUL</td><td>Y</td></tr>
-                <tr><th scope="row" class="sample-key">602</th><td>Sample merchant with no payments</td><td>SEOUL</td><td>Y</td></tr>
-                <tr><th scope="row" class="sample-key">606</th><td>Sample same-amount merchant</td><td>SEOUL</td><td>Y</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="sample-table" role="region" aria-label="결제 테이블 예시" tabindex="0">
-            <table>
-              <caption><code>PAYMENT</code> · 결제 5건</caption>
-              <thead><tr><th scope="col">결제 번호</th><th scope="col">가맹점 번호</th><th scope="col">결제 시각 (2026년)</th><th scope="col">상태</th><th scope="col" class="number">금액</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">96001</th><td class="sample-key">601</td><td>10/14 <time datetime="2026-10-14T23:59:59.999999">23:59:59.999999</time></td><td>APPROVED</td><td class="number">900.00</td></tr>
-                <tr><th scope="row">96002</th><td class="sample-key">601</td><td>10/15 <time datetime="2026-10-15T00:00:00">00:00:00</time></td><td>APPROVED</td><td class="number">100.00</td></tr>
-                <tr><th scope="row">96003</th><td class="sample-key">601</td><td>10/15 <time datetime="2026-10-15T23:59:59.999999">23:59:59.999999</time></td><td>APPROVED</td><td class="number">200.00</td></tr>
-                <tr><th scope="row">96010</th><td class="sample-key">606</td><td>10/15 <time datetime="2026-10-15T09:00:00">09:00:00</time></td><td>APPROVED</td><td class="number">75.00</td></tr>
-                <tr><th scope="row">96011</th><td class="sample-key">606</td><td>10/15 <time datetime="2026-10-15T09:00:00">09:00:00</time></td><td>APPROVED</td><td class="number">75.00</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <p>가맹점 번호로 두 표를 연결합니다. 예를 들어 <strong>601번</strong>의 결제 중 10월 15일 승인 거래 두 건만 집계하면 <strong>2건, 합계 300.00</strong>입니다.</p>
-      </details>
-      <details class="sql-source">
-        <summary>원본 SQL 보기 <code>queries/demo-baseline.sql</code></summary>
-        <pre tabindex="0" aria-label="가맹점 결제 원본 SQL"><code data-sql-source="queries/demo-baseline.sql">-- Daily approved payments per active Seoul merchant.
--- The legacy report compares export-formatted merchant IDs and payment dates,
--- then performs separate lookups for count and amount within the weekly extract.
-SELECT
-    M.MERCHANT_ID,
-    M.MERCHANT_NAME,
-    (
-        SELECT COUNT(*)
-        FROM BOB_SQL_LAB.PAYMENT P
-        WHERE TRIM(CHAR(P.MERCHANT_ID)) = TRIM(CHAR(M.MERCHANT_ID))
-          AND P.PAYMENT_STATUS = 'APPROVED'
-          AND P.PAYMENT_TS &gt;= TIMESTAMP('2026-10-12-00.00.00')
-          AND P.PAYMENT_TS &lt; TIMESTAMP('2026-10-19-00.00.00')
-          AND VARCHAR_FORMAT(P.PAYMENT_TS, 'YYYY-MM-DD') = '2026-10-15'
-    ) AS APPROVED_COUNT,
-    DECIMAL(COALESCE(
-        (
-            SELECT SUM(P.AMOUNT)
-            FROM BOB_SQL_LAB.PAYMENT P
-            WHERE TRIM(CHAR(P.MERCHANT_ID)) = TRIM(CHAR(M.MERCHANT_ID))
-              AND P.PAYMENT_STATUS = 'APPROVED'
-              AND P.PAYMENT_TS &gt;= TIMESTAMP('2026-10-12-00.00.00')
-          AND P.PAYMENT_TS &lt; TIMESTAMP('2026-10-19-00.00.00')
-          AND VARCHAR_FORMAT(P.PAYMENT_TS, 'YYYY-MM-DD') = '2026-10-15'
-        ), 0
-    ), 18, 2) AS APPROVED_TOTAL
-FROM BOB_SQL_LAB.MERCHANT M
-WHERE M.REGION = 'SEOUL' AND M.ACTIVE_YN = 'Y'
-ORDER BY M.MERCHANT_ID;
-</code></pre>
-      </details>
-      <p class="sql-cost"><strong>느릴 수 있는 이유</strong> · 가맹점마다 같은 결제 데이터를 건수와 합계용으로 따로 읽습니다. 가맹점 ID와 결제 시각을 문자열로 바꿔 비교하는 조건은 인덱스로 대상 행을 좁히기 어렵게 할 수 있습니다.</p>
-      <div class="practice-divider"><h3 id="challenge1-actions-title">직접 따라하기</h3><p>아래 1·2·3 순서대로 Bob에게 요청합니다.</p></div>
       <div class="split">
         <div class="tile prompt">
           <div class="mode-field" data-copy>
@@ -527,8 +544,7 @@ ORDER BY M.MERCHANT_ID;
         <h2 id="challenge2-heading">제때 끝나지 않은 야간 작업 찾기</h2>
       </div>
       <p>밤사이 실행된 작업을 점검합니다. <strong>2026년 10월 1~7일, 작업 1~100번 중 마감 시각 내 성공하지 못한 작업을 날짜별로 찾으세요.</strong></p>
-      <figure class="query-map">
-        <figcaption><strong>작업 일정표와 실제 실행 기록을 비교하는 흐름</strong><span>Db2 <code>BOB_SQL_LAB</code> · 합성 데이터</span></figcaption>
+      <figure class="query-map" aria-label="야간 작업 일정과 실행 기록 관계">
         <div class="table-map">
           <div class="table-card">
             <h3><code>BATCH_SCHEDULE</code><span class="table-count">100,000건</span></h3>
