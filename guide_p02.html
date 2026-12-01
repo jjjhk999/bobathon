@@ -48,7 +48,6 @@
 
   .section { padding-block: 42px; border-bottom: 1px solid var(--border); }
   .section-heading { margin-bottom: 20px; }
-  .time { display: inline-flex; max-width: 100%; padding: 4px 10px; color: var(--blue-dark); background: var(--tint); font-size: 14px; line-height: 1.6; }
   h2 { margin: 10px 0 12px; font-size: clamp(26px, 3vw, 32px); font-weight: 700; line-height: 1.4; letter-spacing: -.5px; word-break: keep-all; }
   h3 { font-size: 21px; font-weight: 600; line-height: 1.45; word-break: keep-all; }
   .section > p:not(.time) { max-width: 1000px; margin-bottom: 12px; color: var(--muted); }
@@ -193,7 +192,6 @@
     .split > * + *, .sample-grid > * + * { margin-top: 20px; }
     .tile, .query-map { break-inside: avoid; }
     .prompt-text { resize: none; }
-    .time { background: var(--canvas); color: var(--ink); }
   }
   .mode-setup { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: 24px; margin-top: 20px; }
   .mode-setup > * { min-width: 0; }
@@ -236,11 +234,6 @@
     .guide-hero .intro{max-width:850px;margin:20px 0 0;color:var(--muted);font-size:18px;line-height:1.8;word-break:keep-all}
     @media(max-width:900px){.guide-hero{padding-top:36px}.guide-hero h1{letter-spacing:-.7px}}
     @media(max-width:620px){.guide-hero{padding-block:28px}.guide-hero .intro{font-size:17px}}
-    .session-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-  .session-meta .time { padding: 0; color: var(--muted); background: none; }
-  .session-badge { display: inline-flex; align-items: center; padding: 7px 14px; color: #fff; background: var(--blue); font-size: 18px; font-weight: 700; line-height: 1.5; }
-  .session-badge--solo { background: #198038; }
-  @media (max-width: 620px) { .session-badge { padding: 6px 12px; font-size: 17px; } }
 
   .lab-context { margin-top: 24px; word-break: keep-all; overflow-wrap: break-word; }
   .details-body { padding: 18px 20px; }
@@ -254,7 +247,6 @@
   .journey a { display: block; height: 100%; padding: 18px; color: var(--ink); text-decoration: none; }
   .journey a:hover { background: var(--tint); }
   .journey strong { display: block; font-size: 17px; }
-  .journey span { display: block; margin-top: 3px; color: var(--muted); font-size: 14px; }
   @media (max-width: 620px) {
     .details-body { padding: 16px; }
     .journey { grid-template-columns: minmax(0, 1fr); }
@@ -388,9 +380,9 @@ ORDER BY M.MERCHANT_ID;
 </div></details>
 <h2 class="procedure-title" id="procedure-title">실습 절차</h2>
 <ol class="journey" aria-labelledby="procedure-title">
-<li><a href="#setup"><strong>1. Mode·AGENTS.md 설정</strong><span>진행자와 함께 · 0–6분</span></a></li>
-<li><a href="#challenge1"><strong>2. 결제 조회 튜닝</strong><span>진행자와 함께 · 6–11분</span></a></li>
-<li><a href="#challenge2"><strong>3. 야간 작업 조회 튜닝</strong><span>개인 실습 · 11–20분</span></a></li>
+<li><a href="#setup"><strong>1. Mode·AGENTS.md 설정</strong></a></li>
+<li><a href="#challenge1"><strong>2. 결제 조회 튜닝</strong></a></li>
+<li><a href="#challenge2"><strong>3. 야간 작업 조회 튜닝</strong></a></li>
 </ol>
     </div>
   </div>
@@ -405,7 +397,6 @@ ORDER BY M.MERCHANT_ID;
   <div class="wrap">
     <section id="setup" class="section" aria-labelledby="setup-heading">
       <div class="section-heading">
-        <div class="session-meta"><p class="time">0–6분</p><strong class="session-badge session-badge--guided">진행자와 함께</strong></div>
         <h2 id="setup-heading">프로젝트 모드와 AGENTS.md 만들기</h2>
       </div>
       <p>모드에서 Bob의 역할과 도구를 정합니다. <code>AGENTS.md</code>에는 실습 스키마와 인덱스, 업무 규칙, SQL 실행·비교 방법을 정리합니다.</p>
@@ -424,8 +415,13 @@ ORDER BY M.MERCHANT_ID;
             <tbody>
               <tr><th scope="row">슬러그</th><td><code>db2-sql-lab</code></td></tr>
               <tr><th scope="row">이름</th><td>Db2 SQL 실습</td></tr>
-              <tr><th scope="row">설명</th><td>Db2 스키마와 인덱스를 확인하고 조회 SQL을 튜닝합니다.</td></tr>
-              <tr><th scope="row">범위</th><td><strong>프로젝트</strong>를 선택합니다.</td></tr>
+              <tr>
+                <th scope="row"><label for="mode-description">설명</label></th>
+                <td class="mode-field" data-copy>
+                  <textarea class="prompt-text" id="mode-description" readonly rows="2">Db2 스키마와 인덱스를 확인하고 조회 SQL을 튜닝합니다.</textarea>
+                  <button class="button secondary" type="button">설명 복사</button><span class="status" role="status"></span>
+                </td>
+              </tr>
               <tr>
                 <th scope="row"><label for="mode-role">역할 정의</label></th>
                 <td class="mode-field" data-copy>
@@ -433,7 +429,13 @@ ORDER BY M.MERCHANT_ID;
                   <button class="button secondary" type="button">역할 정의 복사</button><span class="status" role="status"></span>
                 </td>
               </tr>
-              <tr><th scope="row">사용 시기</th><td>가맹점 결제 조회 SQL을 작성하거나 야간 배치 SQL을 튜닝할 때 사용합니다.</td></tr>
+              <tr>
+                <th scope="row"><label for="mode-when">사용 시기</label></th>
+                <td class="mode-field" data-copy>
+                  <textarea class="prompt-text" id="mode-when" readonly rows="3">가맹점 결제 조회 SQL을 작성하거나 야간 배치 SQL을 튜닝할 때 사용합니다.</textarea>
+                  <button class="button secondary" type="button">사용 시기 복사</button><span class="status" role="status"></span>
+                </td>
+              </tr>
               <tr>
                 <th scope="row"><label for="mode-instructions">모드별 커스텀 지침</label></th>
                 <td class="mode-field" data-copy>
@@ -447,7 +449,7 @@ ORDER BY M.MERCHANT_ID;
           </table>
 </div>
 </div>
-          <p class="mode-select"><strong>저장</strong>을 누르고 Bob 채팅의 모드 선택 메뉴에서 방금 만든 모드를 고릅니다.</p>
+          <p class="mode-select">맨 아래로 스크롤 후 <strong>모드 저장</strong>을 누른 후 <strong>완료</strong>를 누릅니다.<br>Bob 채팅의 모드 선택 메뉴에서 방금 만든 모드를 고릅니다.</p>
         </div>
         <div class="tile prompt">
           <h3 id="agents-setup-title">2. AGENTS.md 작성</h3>
@@ -509,14 +511,13 @@ ORDER BY M.MERCHANT_ID;
 
     <section id="challenge1" class="section" aria-labelledby="challenge1-heading">
       <div class="section-heading">
-        <div class="session-meta"><p class="time">6–11분</p><strong class="session-badge session-badge--guided">진행자와 함께</strong></div>
         <h2 id="challenge1-heading">가맹점별 승인 결제 조회 튜닝</h2>
       </div>
       <div class="split">
         <div class="tile prompt">
           <div class="mode-field" data-copy>
             <h3>1. 원본 실행하기</h3>
-            <textarea class="prompt-text" aria-label="가맹점 승인 결제 원본 측정 프롬프트" readonly rows="2">@/queries/demo-baseline.sql 한 번 실행해줘.</textarea>
+            <textarea class="prompt-text" aria-label="가맹점 승인 결제 원본 측정 프롬프트" readonly rows="2">@queries/demo-baseline.sql 한 번 실행해줘.</textarea>
             <button class="button secondary" type="button">원본 실행 프롬프트 복사</button><span class="status" role="status"></span>
           </div>
           <div class="mode-field" data-copy>
@@ -551,7 +552,6 @@ ORDER BY M.MERCHANT_ID;
 
     <section id="challenge2" class="section" aria-labelledby="challenge2-heading">
       <div class="section-heading">
-        <div class="session-meta"><p class="time">11–20분</p><strong class="session-badge session-badge--solo">개인 실습</strong></div>
         <h2 id="challenge2-heading">제때 끝나지 않은 야간 작업 찾기</h2>
       </div>
       <p>밤사이 실행된 작업을 점검합니다. <strong>2026년 10월 1~7일, 작업 1~100번 중 마감 시각 내 성공하지 못한 작업을 날짜별로 찾으세요.</strong></p>
@@ -672,7 +672,7 @@ ORDER BY BUSINESS_DATE, JOB_ID;
         <div class="tile">
           <h3>Bob에게 직접 질문하며 튜닝하기</h3>
           <ol class="activity-steps">
-            <li><strong>원본 실행 시간을 확인하세요.</strong><p>Bob 채팅에서 <code>@/queries/challenge2-baseline.sql</code>을 선택하고 실행을 요청하세요. 응답의 <code>query_elapsed_ms</code>를 기록합니다.</p></li>
+            <li><strong>원본 실행 시간을 확인하세요.</strong><p>Bob 채팅에서 <code>@queries/challenge2-baseline.sql</code>을 선택하고 실행을 요청하세요. 응답의 <code>query_elapsed_ms</code>를 기록합니다.</p></li>
             <li><strong>어떤 작업이 결과에 나오는지 확인해 보세요.</strong><p>Bob에게 일정표와 실행 기록을 어떻게 비교하고, 어떤 경우에 결과에 표시하는지 물어보세요.</p></li>
             <li><strong>Bob과 수정 계획을 세워 보세요.</strong><p>어떤 부분이 느릴 수 있고 어떻게 바꾸면 좋을지 물어보세요. 현재 결과를 유지할 수 있는 방법을 함께 정하세요.</p></li>
             <li><strong>개선안을 실행하고 얼마나 빨라졌는지 확인하세요.</strong><p>합의한 계획대로 SQL을 수정하고 실행을 요청하세요. 원본과 미리보기를 대조한 뒤 <code>query_elapsed_ms</code>가 얼마나 줄었는지 비교합니다.</p></li>
