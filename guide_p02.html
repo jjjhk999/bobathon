@@ -259,6 +259,7 @@
   .agents-copy { word-break: keep-all; overflow-wrap: break-word; }
   @media (max-width: 900px) { .agents-setup { grid-template-columns: minmax(0, 1fr); } }
   @media print { .agents-setup { display: block; } }
+  .practice-label { display: inline-block; margin-right: 8px; padding: 4px 10px; vertical-align: middle; background: #198038; color: #fff; font-size: .7em; font-weight: 700; line-height: 1.5; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -552,7 +553,7 @@ ORDER BY M.MERCHANT_ID;
 
     <section id="challenge2" class="section" aria-labelledby="challenge2-heading">
       <div class="section-heading">
-        <h2 id="challenge2-heading">제때 끝나지 않은 야간 작업 찾기</h2>
+        <h2 id="challenge2-heading"><span class="practice-label">[개인 실습]</span> 제때 끝나지 않은 야간 작업 찾기</h2>
       </div>
       <p>밤사이 실행된 작업을 점검합니다. <strong>2026년 10월 1~7일, 작업 1~100번 중 마감 시각 내 성공하지 못한 작업을 날짜별로 찾으세요.</strong></p>
       <figure class="query-map" aria-label="야간 작업 일정과 실행 기록 관계">
